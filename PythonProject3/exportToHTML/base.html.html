@@ -1,0 +1,43 @@
+<html>
+<head>
+<title>base.html</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #d5b778;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bababa;}
+.s3 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+base.html</font>
+</center></td></tr></table>
+<pre><span class="s0">&lt;!doctype </span><span class="s2">html</span><span class="s0">&gt;</span>
+<span class="s0">&lt;title&gt;</span><span class="s1">{% block title %}{% endblock %} - Flaskr</span><span class="s0">&lt;/title&gt;</span>
+<span class="s0">&lt;link </span><span class="s2">rel</span><span class="s3">=&quot;stylesheet&quot; </span><span class="s2">href</span><span class="s3">=&quot;{{ url_for('static', filename='style.css') }}&quot;</span><span class="s0">&gt;</span>
+<span class="s0">&lt;nav&gt;</span>
+  <span class="s0">&lt;h1&gt;</span><span class="s1">Flaskr</span><span class="s0">&lt;/h1&gt;</span>
+  <span class="s0">&lt;ul&gt;</span>
+    <span class="s1">{% if g.user %}</span>
+      <span class="s0">&lt;li&gt;&lt;span&gt;</span><span class="s1">{{ g.user['username'] }}</span><span class="s0">&lt;/span&gt;</span>
+      <span class="s0">&lt;li&gt;&lt;a </span><span class="s2">href</span><span class="s3">=&quot;{{ url_for('auth.logout') }}&quot;</span><span class="s0">&gt;</span><span class="s1">Log Out</span><span class="s0">&lt;/a&gt;</span>
+    <span class="s1">{% else %}</span>
+      <span class="s0">&lt;li&gt;&lt;a </span><span class="s2">href</span><span class="s3">=&quot;{{ url_for('auth.register') }}&quot;</span><span class="s0">&gt;</span><span class="s1">Register</span><span class="s0">&lt;/a&gt;</span>
+      <span class="s0">&lt;li&gt;&lt;a </span><span class="s2">href</span><span class="s3">=&quot;{{ url_for('auth.login') }}&quot;</span><span class="s0">&gt;</span><span class="s1">Log In</span><span class="s0">&lt;/a&gt;</span>
+    <span class="s1">{% endif %}</span>
+  <span class="s0">&lt;/ul&gt;</span>
+<span class="s0">&lt;/nav&gt;</span>
+<span class="s0">&lt;section </span><span class="s2">class</span><span class="s3">=&quot;content&quot;</span><span class="s0">&gt;</span>
+  <span class="s0">&lt;header&gt;</span>
+    <span class="s1">{% block header %}{% endblock %}</span>
+  <span class="s0">&lt;/header&gt;</span>
+  <span class="s1">{% for message in get_flashed_messages() %}</span>
+    <span class="s0">&lt;div </span><span class="s2">class</span><span class="s3">=&quot;flash&quot;</span><span class="s0">&gt;</span><span class="s1">{{ message }}</span><span class="s0">&lt;/div&gt;</span>
+  <span class="s1">{% endfor %}</span>
+  <span class="s1">{% block content %}{% endblock %}</span>
+<span class="s0">&lt;/section&gt;</span></pre>
+</body>
+</html>
